@@ -9,35 +9,30 @@ Virtual Cosmos is a 2D real-time multiplayer environment where users can move ar
 - 💬 Chat activates when users are nearby
 - ❌ Chat disconnects when users move away
 
-This simulates real-world interaction in a virtual space.
-
 ---
 
 ## 🎯 Features
 
-### ✅ 1. User Movement
-- Move using keyboard (W, A, S, D)
-- Smooth position updates
-- Real-time sync across all users
+### ✅ User Movement
+- Move using W, A, S, D keys
+- Real-time position updates
 
-### ✅ 2. Real-Time Multiplayer
+### ✅ Real-Time Multiplayer
 - Multiple users visible
-- Live position updates using Socket.IO
+- Synced using Socket.IO
 
-### ✅ 3. Proximity Detection
+### ✅ Proximity Detection
 - Radius-based detection (100px)
-- Users within radius are considered "connected"
+- Auto connect/disconnect
 
-### ✅ 4. Chat System
-- Chat UI appears when users are nearby
-- Messages sent only to nearby users
-- Chat disappears when users move away
+### ✅ Chat System
+- Chat appears when users are nearby
+- Disappears when users move away
 
-### ✅ 5. UI/UX
-- Canvas-based rendering using PixiJS
+### ✅ UI/UX
+- PixiJS canvas rendering
 - Chat panel on right side
-- Responsive layout (no scrolling)
-- Usernames displayed above avatars
+- Clean layout (no scrolling)
 
 ---
 
@@ -45,7 +40,7 @@ This simulates real-world interaction in a virtual space.
 
 ### Frontend
 - React (Vite)
-- PixiJS (Canvas rendering)
+- PixiJS
 - Socket.IO Client
 
 ### Backend
@@ -56,55 +51,12 @@ This simulates real-world interaction in a virtual space.
 ---
 
 ## 📁 Project Structure
-### ✅ 1. User Movement
-- Move using keyboard (W, A, S, D)
-- Smooth position updates
-- Real-time sync across all users
-
-### ✅ 2. Real-Time Multiplayer
-- Multiple users visible
-- Live position updates using Socket.IO
-
-### ✅ 3. Proximity Detection
-- Radius-based detection (100px)
-- Users within radius are considered "connected"
-
-### ✅ 4. Chat System
-- Chat UI appears when users are nearby
-- Messages sent only to nearby users
-- Chat disappears when users move away
-
-### ✅ 5. UI/UX
-- Canvas-based rendering using PixiJS
-- Chat panel on right side
-- Responsive layout (no scrolling)
-- Usernames displayed above avatars
-
----
-
-## 🛠 Tech Stack
-
-### Frontend
-- React (Vite)
-- PixiJS (Canvas rendering)
-- Socket.IO Client
-
-### Backend
-- Node.js
-- Express.js
-- Socket.IO
-
----
-
-## 📁 Project Structure
-
-
-/client
+/cosmos_frontend
 ├── App.jsx
 ├── socket.js
 └── main.jsx
 
-/server
+/cosmos_backend
 └── server.js
 
 
@@ -112,8 +64,45 @@ This simulates real-world interaction in a virtual space.
 
 ## ⚙️ Setup Instructions
 
-### 1️⃣ Clone Repository
+### 1️⃣ Clone the repo
 ```bash
 git clone https://github.com/your-username/virtual-cosmos.git
 cd virtual-cosmos
+2️⃣ Run Backend
+cd cosmos_backend
+npm install
+node server.js
 
+Server runs on: http://localhost:3000
+
+3️⃣ Run Frontend
+cd cosmos_frontend
+npm install
+npm run dev
+
+App runs on: http://localhost:5173
+
+🎮 How to Use
+Enter your username
+Move using W, A, S, D
+Move near another user
+Chat will appear automatically
+Move away → chat disappears
+🔌 Socket Events
+Client → Server
+move
+sendMessage
+Server → Client
+initUsers
+updateUsers
+nearbyUsers
+receiveMessage
+
+
+🎥 Demo Video
+
+https://drive.google.com/file/d/1tmikeH__pNXa4C60FfRNjMpk76Ypzdfb/view?usp=sharing
+
+👩‍💻 Author
+
+Sreesandhya Ajesh
